@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>GUESS THE NUMBER</h1>
+    <input type="text" id="box" />
+    <button id="button" onclick="guessfunction()">check</button>
+    <p id="guess">your answer is right/wrong</p>
+    <p id="score">score:10</p>
+
+    <script>
+      var number = document.getElementById("box");
+      var answer = document.getElementById("guess");
+      var score = document.getElementById("score");
+      var randomnumber = Math.floor(Math.random() * 10) + 1;
+      console.log(randomnumber);
+      var totalscore = 10;
+      function guessfunction() {
+        var enterednumber = number.value;
+        if (enterednumber == randomnumber) {
+          answer.textContent = "your answer is right";
+          alert("YOU WON...");
+        } else {
+          answer.textContent = "your answer is wrong";
+          totalscore = totalscore - 1;
+          score.textContent = "score:" + totalscore;
+        }
+      }
+    </script>
+  </body>
+</html>

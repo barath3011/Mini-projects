@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>student form</title>
+  </head>
+  <body>
+    <center><h1>STUDENT FORM</h1></center>
+    <form action="" onsubmit="return false;">
+      <table border="2" style="padding: 5px">
+        <tr>
+          <th><label for="name">Name:</label></th>
+          <td><input type="text" id="name" required /></td>
+        </tr>
+        <tr>
+          <th><label for="">Age:</label></th>
+          <td><input type="text" id="age" required /></td>
+        </tr>
+        <tr>
+          <th><label for="gender">Gender:</label></th>
+          <td>
+            <input type="radio" value="male" id="male" name="gender" required />
+            <label for="male">male</label>
+            <input type="radio" value="female" id="female" name="gender" />
+            <label for="female">female</label>
+          </td>
+        </tr>
+        <tr>
+          <th><label for="">Course:</label></th>
+          <td>
+            <select name="" id="course">
+              <option value="JavaScript">javascript</option>
+              <option value="python">python</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <th><label for="">Email:</label></th>
+          <td><input type="email" name="" id="email" required /></td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <button
+              id="save"
+              onclick="addstudent()"
+              style="width: 100%; background-color: lightseagreen"
+            >
+              Save
+            </button>
+          </td>
+        </tr>
+      </table>
+    </form>
+    <form action="">
+      <table border="1" style="padding: 2px">
+        <thead>
+          <tr>
+            <th>NAME</th>
+            <th>AGE</th>
+            <th>COURSE</th>
+            <th>GENDER</th>
+            <th>EMAIL</th>
+            <th>ACTION</th>
+          </tr>
+        </thead>
+        <tbody id="student-table"></tbody>
+      </table>
+    </form>
+
+    <script>
+      function addstudent() {
+        const name = document.getElementById("name").value;
+        const age = document.getElementById("age").value;
+        const gender = document.querySelector(
+          'input[name="gender"]:checked'
+        ).value;
+        const course = document.getElementById("course").value;
+        const email = document.getElementById("email").value;
+
+        // Validate input
+        // if (!name || !age || !gender || !course || !email) {
+        //   alert("All fields are required!");
+        //   return;
+        // }
+
+        //  selecting table
+        const table = document.getElementById("student-table");
+
+        // creating row
+        const row = document.createElement("tr");
+
+        // adding cells to the row
+        const namecell = document.createElement("td");
+        namecell.innerHTML = name;
+        row.appendChild(namecell);
+
+        const agecell = document.createElement("td");
+        agecell.innerHTML = age;
+        row.appendChild(agecell);
+
+        const coursecell = document.createElement("td");
+        coursecell.innerHTML = course;
+        row.appendChild(coursecell);
+
+        const gendercell = document.createElement("td");
+        gendercell.innerHTML = gender;
+        row.appendChild(gendercell);
+
+        const emailcell = document.createElement("td");
+        emailcell.innerHTML = email;
+        row.append(emailcell);
+
+        const actionCell = document.createElement("td");
+        actionCell.innerHTML = `<button onclick="deleteStudent(event)" style="background-color: red; color: white;">Delete</button>`;
+        row.appendChild(actionCell);
+
+        // append row to the table
+        table.appendChild(row);
+
+        // Clear the input fields
+        document.getElementById("name").value = "";
+        document.getElementById("age").value = "";
+        document.getElementById("male").checked = false;
+        document.getElementById("female").checked = false;
+        document.getElementById("email").value = "";
+      }
+
+      function deleteStudent(event) {
+        event.target.parentElement.parentElement.remove();
+      }
+    </script>
+  </body>
+</html>

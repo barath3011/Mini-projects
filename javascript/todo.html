@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TODO LIST</title>
+  </head>
+  <body>
+    <input type="text" id="input" /><button onclick="add_item()">Add</button>
+    <ul id="list-container">
+      <!-- <li>Hello <button onclick="delete_item(event)">Delete</button></li> -->
+    </ul>
+
+    <script>
+      var ul = document.getElementById("list-container");
+      function add_item(event) {
+        var input = document.getElementById("input");
+        var list_item = document.createElement("li");
+        list_item.innerHTML =
+          input.value + "  <button onclick='delete_item(event)'>Delete</button>";
+        ul.append(list_item);
+      }
+
+      function delete_item(event) {
+        event.target.parentElement.remove();
+      }
+    </script>
+  </body>
+</html>

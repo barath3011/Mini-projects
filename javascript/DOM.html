@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style></style>
+  </head>
+  <body>
+    <!-- DOM -->
+    <u><h4>DOM</h4></u>
+    <h1 id="title">hello world</h1>
+    <hr />
+
+    <script>
+      var para = document.getElementById("title");
+      console.log(para.textContent);
+      para.textContent = "bye world";
+    </script>
+
+    <!-- event (onclick)-->
+    <u><h4>event (onclick)</h4></u>
+    <input type="text" id="num1" />
+    <input type="text" id="num2" />
+    <button onclick="add()">ADD</button>
+    <p id="result">answer</p>
+    <hr />
+
+    <script>
+      var box1 = document.getElementById("num1");
+      var box2 = document.getElementById("num2");
+      var result = document.getElementById("result");
+
+      function add() {
+        var box1value = Number(box1.value);
+        var box2value = Number(box2.value);
+        var total = box1value + box2value;
+        result.textContent = total;
+      }
+    </script>
+
+    <!-- css manipulations -->
+    <h4><u>css manipulations</u></h4>
+    <div id="cssbox"></div>
+    <button onclick="changecolour()">change colour</button>
+    <button onclick="changewidth()">change width</button>
+    <hr />
+    <style>
+      div {
+        background-color: black;
+        width: 100px;
+        height: 100px;
+        transition: width 2s;
+      }
+      .widthmax {
+        width: 900px;
+      }
+    </style>
+    <script>
+      var cssbox = document.getElementById("cssbox");
+      function changecolour() {
+        cssbox.style.backgroundColor = "red";
+      }
+      function changewidth() {
+        // cssbox.setAttribute("class","widthmax")
+        cssbox.classList.add("widthmax");
+      }
+    </script>
+
+    <!-- onkeyup event -->
+    <u><h4>onkeyup event</h4></u>
+    <input
+      type="text"
+      id="inputbox"
+      onkeyup="update()"
+      style="display: block"
+    />
+    <h1 id="result2"></h1>
+    <hr />
+
+    <script>
+      var inputbox = document.getElementById("inputbox");
+      var result2 = document.getElementById("result2");
+      function update() {
+        result2.textContent = inputbox.value;
+      }
+    </script>
+
+    <!-- create new element & append  -->
+    <u><h4>create new element & append</h4></u>
+    <button onclick="duplicate()">add duplicate</button>
+    <p id="p"></p>
+    <hr />
+
+    <script>
+      var p = document.getElementById("p");
+      function duplicate() {
+        var listitem = document.createElement("h1");
+        listitem.textContent = "hello";
+        p.append(listitem);
+      }
+    </script>
+
+    <!-- passing event in function parameter -->
+    <u><h4>passing event in function parameter</h4></u>
+    <h1 id="passing">name</h1>
+    <button onclick="updates(event)">barath</button>
+    <button onclick="updates(event)">sandy</button>
+    <button onclick="updates(event)">eswar</button>
+    <hr />
+    <script>
+      var passing = document.getElementById("passing");
+      function updates(event) {
+        passing.textContent = event.target.textContent;
+      }
+    </script>
+
+    <!-- passing event in function parameter used for delete-->
+    <u><h4>passing event in function parameter used for delete</h4></u>
+    <h1 onclick="deleteitem(event)">one</h1>
+    <h1 onclick="deleteitem(event)">two</h1>
+    <h1 onclick="deleteitem(event)">three</h1>
+    <h1 onclick="deleteitem(event)">four</h1>
+    <h1 onclick="deleteitem(event)">five</h1>
+    <h1 onclick="deleteitem(event)">six</h1>
+    <hr />
+    <script>
+      function deleteitem(event) {
+        event.target.remove();
+      }
+    </script>
+
+    <!-- innerhtml -->
+    <u><h4>innerhtml</h4></u>
+
+    <p id="one">hello</p>
+    <hr />
+    <script>
+      var one = document.getElementById("one");
+      one.innerHTML = "<h1>bye</h1>";
+    </script>
+
+    <!-- queryselectorall -->
+    <u><h4>queryselectorall</h4></u>
+    <h1 class="ok">one</h1>
+    <h1 class="ok">two</h1>
+    <h1 class="ok">three</h1>
+    <hr />
+    <script>
+      var okey = document.querySelectorAll(".ok");
+      for (count = 0; count < okey.length; count = count + 1) {
+        console.log(okey[count].textContent);
+      }
+    </script>
+
+    <!-- insertadjacentelement -->
+    <h4><u>insertadjacentelement</u></h4>
+
+    <span>
+      <h1>praveen</h1>
+      <h1>john</h1>
+    </span>
+    <hr />
+
+    <script>
+      var span = document.querySelector("span");
+      beforebegin = document.createElement("h4");
+      beforebegin.textContent = "hello beforebegin";
+      afterbegin = document.createElement("h4");
+      afterbegin.textContent = "hello afterbegin";
+      beforeend = document.createElement("h4");
+      beforeend.textContent = "hello beforeend";
+      afterend = document.createElement("h4");
+      afterend.textContent = "hello afterend";
+      span.insertAdjacentElement("beforebegin", beforebegin);
+      span.insertAdjacentElement("afterbegin", afterbegin);
+      span.insertAdjacentElement("beforeend", beforeend);
+      span.insertAdjacentElement("afterend", afterend);
+    </script>
+
+    <!-- eventlistner -->
+    <u><h4>eventlistner</h4></u>
+    <button id="btn">event</button>
+    <script>
+      var button = document.getElementById("btn");
+      button.addEventListener("click", function () {
+        alert("hello");
+      });
+      // button.addEventListener("mouseover", function () {
+      //   alert("mouseover");
+      // });
+    </script>
+  </body>
+</html>
